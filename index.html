@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Developmental Tasks of Normal Adolescence | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f2f5f9; height: 100vh; overflow: hidden; font-size: 14px; color: #1e2a3e; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-panel { width: 55%; background: #ffffff; overflow-y: auto; padding: 28px 32px; box-shadow: 4px 0 20px rgba(0,0,0,0.02); border-right: 1px solid #e6edf4; }
+        .quiz-panel { width: 45%; background: #f8fafd; overflow-y: auto; padding: 24px 28px; }
+        .reading-panel h1 { font-size: 1.8rem; font-weight: 700; color: #0b2b3b; margin-bottom: 0.25rem; letter-spacing: -0.3px; }
+        .reading-panel .passage-meta { font-size: 0.75rem; color: #5b7a9a; border-bottom: 1px solid #e9edf2; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .reading-panel p { font-size: 0.85rem; line-height: 1.6; color: #1e2f3c; margin-bottom: 1rem; text-align: justify; }
+        .v { cursor: pointer; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid #e6b422; }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid #2c9c6e; }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid #d45c8c; }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid #9b59b6; }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 360px; max-width: 85vw; font-size: 0.7rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0,0,0,0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.65rem; }
+        .dynamic-tooltip .context { margin-top: 4px; color: #ffd966; font-size: 0.65rem; font-style: italic; }
+        .legend { display: flex; justify-content: flex-start; gap: 1rem; margin: 0 0 1rem 0; background: rgba(255,255,255,0.9); padding: 0.4rem 0.8rem; border-radius: 60px; width: fit-content; border: 1px solid #eef2f8; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 3px 10px; border-radius: 40px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .vocab-table { width: 100%; border-collapse: collapse; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.04); font-size: 0.65rem; margin-top: 2rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48, #2c5a6e); color: white; padding: 10px 8px; font-weight: 600; font-size: 0.7rem; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 6px; }
+        .brand-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; background: white; padding: 8px 16px; border-radius: 60px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); width: fit-content; }
+        .brand-header a { font-weight: 700; color: #1f5068; text-decoration: none; font-size: 0.85rem; }
+        .quiz-card { background: white; border-radius: 20px; margin-bottom: 24px; padding: 20px 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border: 1px solid #eef2f8; }
+        .section-title { font-size: 1rem; font-weight: 700; color: #0b3b4f; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #2c9c6e; display: inline-block; }
+        .instruction { background: #f0f6fa; padding: 12px 16px; border-radius: 16px; font-size: 0.75rem; margin-bottom: 20px; border-left: 3px solid #2c9c6e; }
+        .classify-table, .sentence-table { width: 100%; border-collapse: collapse; }
+        .classify-table td, .sentence-table td { padding: 12px 6px; border-bottom: 1px solid #e9edf2; font-size: 0.75rem; }
+        .classify-table select, .sentence-table select { width: 100%; padding: 8px; border-radius: 40px; border: 1px solid #cbd5e1; font-size: 0.7rem; }
+        .truefalse-group { margin-bottom: 24px; background: #ffffff; padding: 16px 18px; border-radius: 20px; border: 1px solid #eef2f8; }
+        .tf-options { display: flex; gap: 24px; margin-top: 12px; }
+        .btn-submit { background: #2c7da0; color: white; border: none; padding: 12px; border-radius: 60px; font-weight: 600; width: 100%; cursor: pointer; margin-top: 16px; transition: 0.2s; }
+        .btn-submit:hover { background: #1f5e7e; transform: translateY(-1px); }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; }
+        .score-area { background: white; border-radius: 60px; padding: 8px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .score-badge { background: #2c9c6e; color: white; padding: 4px 14px; border-radius: 60px; font-weight: 700; }
+        .reset-quiz { background: #f0f4f9; border: 1px solid #d0dee9; border-radius: 60px; padding: 5px 16px; cursor: pointer; }
+        .explanation-box { background: #fef8e7; border-radius: 16px; padding: 12px; font-size: 0.7rem; margin-top: 12px; border-left: 4px solid #f4b942; display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        @media (max-width: 900px) { .dashboard { flex-direction: column; } .reading-panel, .quiz-panel { width: 100%; height: 50%; } body { overflow: auto; height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header"><i class="fas fa-graduation-cap"></i><a href="#">Nguyễn Văn Thắng - Academic Reading</a></div>
+        <h1><i class="fas fa-child"></i> Developmental tasks of normal adolescence</h1>
+        <div class="passage-meta"><span><i class="far fa-clock"></i> 20 minutes</span><span><i class="fas fa-question-circle"></i> Questions 1-13</span></div>
+        <div class="legend">
+            <div class="dot"><span style="background:#e6b422;"></span> B1</div>
+            <div class="dot"><span style="background:#2c9c6e;"></span> B2</div>
+            <div class="dot"><span style="background:#d45c8c;"></span> C1</div>
+            <div class="dot"><span style="background:#9b59b6;"></span> C2</div>
+        </div>
+
+        <!-- Full passage with ALL vocabulary highlighted -->
+        <p><strong>Some years ago, Professor Robert Havighurst <span class="v b2" data-word="propose">proposed</span> that stages in human development can best be thought of <span class="v b2" data-word="in terms of">in terms of</span> the developmental 'tasks' that are part of the normal <span class="v b2" data-word="transition">transition</span>.</strong> He <span class="v b2" data-word="identified">identified</span> ten developmental tasks <span class="v b2" data-word="associated with">associated with</span> the <span class="v b2" data-word="adolescent">adolescent</span> <span class="v b2" data-word="transition">transition</span>. Each of the Havighurst tasks can also be seen as elements of the overall sense of self that adolescents carry with them as they move towards young adulthood. Adolescents do not <span class="v b2" data-word="progress">progress</span> through these multiple tasks <span class="v b2" data-word="separately">separately</span>; at any given time they may be dealing with several.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Adjusting to a new physical sense of self</div>
+        <p>At no other time does an individual <span class="v b2" data-word="undergo">undergo</span> such <span class="v c1" data-word="profound">profound</span> physical changes as during early <span class="v b2" data-word="adolescence">adolescence</span>. <span class="v b2" data-word="puberty">Puberty</span> is <span class="v b2" data-word="marked">marked</span> by sudden <span class="v b2" data-word="rapid">rapid</span> growth in height and weight. Also, the young person experiences the <span class="v c1" data-word="emergence">emergence</span> and <span class="v c1" data-word="accentuation">accentuation</span> of physical <span class="v b2" data-word="trait">traits</span>. The effect is that mid-adolescents are body-<span class="v b2" data-word="conscious">conscious</span>, and their concerns are directed towards their opposite-sexed peers.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Adjusting to new intellectual abilities</div>
+        <p>In addition to a sudden <span class="v b2" data-word="spurt">spurt</span> in physical growth, adolescents experience a sudden increase in their ability to think about their world. Before adolescence, children's thinking is <span class="v b2" data-word="dominated">dominated</span> by a <span class="v b2" data-word="concrete">concrete</span> example; their thinking is <span class="v b2" data-word="constrained">constrained</span> to what is real and physical. During adolescence, young people begin to recognise and understand <span class="v b2" data-word="abstract">abstractions</span>. The growth in ability to deal with abstractions <span class="v b2" data-word="accelerate">accelerates</span> during the middle stages of adolescence.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Adjusting to increased <span class="v c1" data-word="cognitive">cognitive</span> demands at school</div>
+        <p>Adults see high school in part as a place where adolescents prepare for adult roles. School <span class="v c1" data-word="curricula">curricula</span> are frequently <span class="v b2" data-word="dominate">dominated</span> by the inclusion of more <span class="v b2" data-word="abstract">abstract</span>, demanding material, <span class="v b2" data-word="regardless of">regardless of</span> whether the adolescents have achieved formal thought. Since not all adolescents make the <span class="v b2" data-word="intellectual">intellectual</span> transition at the same rate, demands for abstract thinking <span class="v b2" data-word="prior to">prior to</span> the achievement of that ability may be <span class="v b2" data-word="frustrating">frustrating</span>.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Adopting a personal value system</div>
+        <p>During adolescence, as teens develop increasingly complex knowledge systems, they also <span class="v b2" data-word="adopt">adopt</span> an <span class="v b2" data-word="integrated">integrated</span> set of values and <span class="v b2" data-word="morals">morals</span>. <span class="v b2" data-word="Eventually">Eventually</span> the adolescent must assess the parent's values as they come into conflict with values expressed by peers. To <span class="v c1" data-word="reconcile">reconcile</span> differences, <strong>the adolescent restructures those beliefs into <span class="v c1" data-word="a personal ideology">a personal ideology</span></strong>.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Developing expanded <span class="v b2" data-word="verbal">verbal</span> skills & adult <span class="v c1" data-word="vocational">vocational</span> goals</div>
+        <p>Their limited language of childhood is no longer <span class="v b2" data-word="adequate">adequate</span>. As their <span class="v b2" data-word="conceptual development">conceptual development</span> may <span class="v c1" data-word="outstrip">outstrip</span> their <span class="v b2" data-word="verbal">verbal</span> development, adolescents may appear less <span class="v b2" data-word="competent">competent</span> than they really are. As part of establishing identity, <strong>mid-adolescents must identify, at least at a preliminary level, what their adult vocational goals are</strong> and how they intend to achieve them.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Personal sense of identity & emotional independence</div>
+        <p><span class="v b2" data-word="prior to">Prior to</span> adolescence, one's identity is an extension of one's parents' identity. <strong>During the early adolescent years a young person begins to recognise their uniqueness and to establish themselves as separate individuals</strong>, independent of their parents. Yet, to be an adult implies <span class="v c1" data-word="autonomy">autonomy</span>. In an <span class="v b2" data-word="attempt">attempt</span> to <span class="v b2" data-word="assert">assert</span> their need for independence, adolescents may respond with what appears to be <span class="v c1" data-word="hostility">hostility</span>.</p>
+        <div style="font-weight:700; color:#1f5e7e; margin:0.75rem 0 0.4rem; border-left:3px solid #2c9c6e; padding-left:12px;">🔹 Stable peer relationships & impulse control</div>
+        <p>Although peer interaction is not unique to adolescence, it hits a peak of importance during early adolescence. <strong>Early adolescence is also a period of intense <span class="v c1" data-word="conformity to">conformity to</span> peers</strong>. 'Fitting in', not being different, and being accepted seem <span class="v b2" data-word="pressing">pressing</span>. By late adolescence or early adulthood the need for <span class="v b2" data-word="peer approval">peer approval</span> has <span class="v b2" data-word="diminished">diminished</span>. Additionally, risky behaviours are sufficiently <span class="v c1" data-word="pervasive">pervasive</span> among adolescents to suggest that risk-taking may be a normal developmental process of middle adolescence. Gradually adolescents develop behavioural self-controls.</p>
+
+        <!-- Vocabulary Table (full list) -->
+        <table class="vocab-table" id="vocab-table-adol">
+            <thead><tr><th>📖 Word/Phrase</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonyms</th></tr></thead>
+            <tbody id="vocab-table-body-adol"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area"><span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span><span class="score-badge" id="scoreDisplay">0 / 13</span><button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button></div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ======================== COMPLETE VOCABULARY DICTIONARY ========================
+    const vocab = [
+        { w:"propose", lvl:"b2", ipa:"/prəˈpəʊz/", vn:"đề xuất, đề nghị", syn:"suggest, put forward, advance", context:"Havighurst proposed that stages..." },
+        { w:"in terms of", lvl:"b2", ipa:"/ɪn tɜːmz əv/", vn:"xét về mặt, về phương diện", syn:"regarding, concerning, with respect to", context:"thought of in terms of developmental tasks" },
+        { w:"transition", lvl:"b2", ipa:"/trænˈzɪʃən/", vn:"sự chuyển tiếp", syn:"changeover, shift, passage", context:"normal transition" },
+        { w:"identified", lvl:"b2", ipa:"/aɪˈdentɪfaɪd/", vn:"xác định, nhận ra", syn:"recognized, pinpointed, detected", context:"He identified ten tasks" },
+        { w:"associated with", lvl:"b2", ipa:"/əˈsəʊʃieɪtɪd wɪð/", vn:"liên quan đến", syn:"linked to, connected with", context:"associated with adolescent transition" },
+        { w:"adolescent", lvl:"b2", ipa:"/ˌædəˈlesnt/", vn:"thanh thiếu niên", syn:"teenager, youth", context:"adolescent transition" },
+        { w:"progress", lvl:"b2", ipa:"/prəˈɡres/", vn:"tiến triển", syn:"advance, proceed, move on", context:"progress through tasks" },
+        { w:"separately", lvl:"b2", ipa:"/ˈseprətli/", vn:"riêng rẽ", syn:"individually, independently", context:"not progress separately" },
+        { w:"undergo", lvl:"b2", ipa:"/ˌʌndəˈɡəʊ/", vn:"trải qua", syn:"experience, go through", context:"undergo profound changes" },
+        { w:"profound", lvl:"c1", ipa:"/prəˈfaʊnd/", vn:"sâu sắc", syn:"deep, intense, extreme", context:"profound physical changes" },
+        { w:"adolescence", lvl:"b2", ipa:"/ˌædəˈlesns/", vn:"tuổi vị thành niên", syn:"teenage years, puberty", context:"early adolescence" },
+        { w:"puberty", lvl:"b2", ipa:"/ˈpjuːbəti/", vn:"tuổi dậy thì", syn:"pubescence", context:"Puberty is marked by rapid growth" },
+        { w:"marked", lvl:"b2", ipa:"/mɑːkt/", vn:"được đánh dấu, rõ rệt", syn:"noticeable, pronounced", context:"marked by rapid growth" },
+        { w:"rapid", lvl:"b2", ipa:"/ˈræpɪd/", vn:"nhanh chóng", syn:"fast, swift, speedy", context:"sudden rapid growth" },
+        { w:"emergence", lvl:"c1", ipa:"/ɪˈmɜːdʒəns/", vn:"sự nổi lên", syn:"appearance, arrival", context:"emergence of physical traits" },
+        { w:"accentuation", lvl:"c1", ipa:"/əkˌsentʃuˈeɪʃən/", vn:"sự nhấn mạnh", syn:"emphasis, highlighting", context:"accentuation of traits" },
+        { w:"trait", lvl:"b2", ipa:"/treɪt/", vn:"đặc điểm", syn:"characteristic, feature", context:"physical traits" },
+        { w:"conscious", lvl:"b2", ipa:"/ˈkɒnʃəs/", vn:"có ý thức", syn:"aware, mindful", context:"body-conscious" },
+        { w:"spurt", lvl:"b2", ipa:"/spɜːt/", vn:"sự tăng vọt", syn:"surge, burst", context:"sudden spurt" },
+        { w:"dominated", lvl:"b2", ipa:"/ˈdɒmɪneɪtɪd/", vn:"bị chi phối", syn:"controlled, governed", context:"thinking is dominated" },
+        { w:"concrete", lvl:"b2", ipa:"/ˈkɒŋkriːt/", vn:"cụ thể", syn:"specific, tangible", context:"concrete example" },
+        { w:"constrained", lvl:"b2", ipa:"/kənˈstreɪnd/", vn:"bị giới hạn", syn:"restricted, confined", context:"constrained to what is real" },
+        { w:"abstract", lvl:"b2", ipa:"/ˈæbstrækt/", vn:"trừu tượng", syn:"theoretical, conceptual", context:"abstract thinking" },
+        { w:"accelerate", lvl:"b2", ipa:"/əkˈseləreɪt/", vn:"tăng tốc", syn:"speed up, quicken", context:"accelerates during adolescence" },
+        { w:"curricula", lvl:"c1", ipa:"/kəˈrɪkjʊlə/", vn:"chương trình học", syn:"syllabi, programs", context:"school curricula" },
+        { w:"dominate", lvl:"b2", ipa:"/ˈdɒmɪneɪt/", vn:"chi phối", syn:"control, prevail", context:"curricula are dominated" },
+        { w:"regardless of", lvl:"b2", ipa:"/rɪˈɡɑːdləs əv/", vn:"bất kể", syn:"irrespective of, despite", context:"regardless of whether" },
+        { w:"intellectual", lvl:"b2", ipa:"/ˌɪntəˈlektʃuəl/", vn:"thuộc trí tuệ", syn:"mental, cognitive", context:"intellectual transition" },
+        { w:"prior to", lvl:"b2", ipa:"/ˈpraɪər tə/", vn:"trước khi", syn:"preceding, earlier than", context:"prior to achievement" },
+        { w:"frustrating", lvl:"b2", ipa:"/frʌˈstreɪtɪŋ/", vn:"gây bực mình", syn:"annoying, discouraging", context:"may be frustrating" },
+        { w:"adopt", lvl:"b2", ipa:"/əˈdɒpt/", vn:"chấp nhận", syn:"embrace, take on", context:"adopt values" },
+        { w:"integrated", lvl:"b2", ipa:"/ˈɪntɪɡreɪtɪd/", vn:"hợp nhất", syn:"combined, unified", context:"integrated set of values" },
+        { w:"morals", lvl:"b2", ipa:"/ˈmɒrəlz/", vn:"đạo đức", syn:"ethics, principles", context:"values and morals" },
+        { w:"Eventually", lvl:"b2", ipa:"/ɪˈventʃuəli/", vn:"cuối cùng", syn:"ultimately, finally", context:"Eventually the adolescent" },
+        { w:"reconcile", lvl:"c1", ipa:"/ˈrekənsaɪl/", vn:"dung hòa", syn:"harmonize, resolve", context:"reconcile differences" },
+        { w:"a personal ideology", lvl:"c1", ipa:"/ə ˈpɜːsənl ˌaɪdiˈɒlədʒi/", vn:"hệ tư tưởng cá nhân", syn:"individual belief system", context:"into a personal ideology" },
+        { w:"verbal", lvl:"b2", ipa:"/ˈvɜːbəl/", vn:"bằng lời nói", syn:"spoken, oral", context:"verbal skills" },
+        { w:"adequate", lvl:"b2", ipa:"/ˈædɪkwət/", vn:"đầy đủ", syn:"sufficient, enough", context:"no longer adequate" },
+        { w:"conceptual development", lvl:"b2", ipa:"/kənˈseptʃuəl dɪˈveləpmənt/", vn:"phát triển khái niệm", syn:"abstract thinking growth", context:"conceptual development may outstrip" },
+        { w:"outstrip", lvl:"c1", ipa:"/aʊtˈstrɪp/", vn:"vượt quá", syn:"exceed, surpass", context:"outstrip verbal development" },
+        { w:"competent", lvl:"b2", ipa:"/ˈkɒmpɪtənt/", vn:"có năng lực", syn:"capable, skilled", context:"appear less competent" },
+        { w:"vocational", lvl:"c1", ipa:"/vəʊˈkeɪʃənəl/", vn:"thuộc nghề nghiệp", syn:"career, occupational", context:"vocational goals" },
+        { w:"autonomy", lvl:"c1", ipa:"/ɔːˈtɒnəmi/", vn:"quyền tự chủ", syn:"independence, self-rule", context:"implies autonomy" },
+        { w:"attempt", lvl:"b2", ipa:"/əˈtempt/", vn:"nỗ lực", syn:"effort, try", context:"in an attempt to assert" },
+        { w:"assert", lvl:"b2", ipa:"/əˈsɜːt/", vn:"khẳng định", syn:"declare, affirm", context:"assert their need" },
+        { w:"hostility", lvl:"c1", ipa:"/hɒˈstɪləti/", vn:"sự thù địch", syn:"antagonism, aggression", context:"respond with hostility" },
+        { w:"conformity to", lvl:"c1", ipa:"/kənˈfɔːməti tuː/", vn:"sự tuân thủ", syn:"compliance with", context:"conformity to peers" },
+        { w:"pressing", lvl:"b2", ipa:"/ˈpresɪŋ/", vn:"cấp bách", syn:"urgent, critical", context:"seem pressing" },
+        { w:"peer approval", lvl:"b2", ipa:"/pɪər əˈpruːvl/", vn:"sự chấp nhận của bạn bè", syn:"social acceptance", context:"need for peer approval" },
+        { w:"diminished", lvl:"b2", ipa:"/dɪˈmɪnɪʃt/", vn:"giảm sút", syn:"decreased, reduced", context:"has diminished" },
+        { w:"pervasive", lvl:"c1", ipa:"/pəˈveɪsɪv/", vn:"lan tỏa", syn:"widespread, ubiquitous", context:"behaviours are pervasive" }
+    ];
+
+    // Build vocabulary table
+    const tbodyAdol = document.getElementById("vocab-table-body-adol");
+    if (tbodyAdol) {
+        vocab.forEach(item => {
+            let badge = `<span class="level-badge" style="background:${item.lvl==='c1'?'#d45c8c':'#2c9c6e'};color:white;">${item.lvl.toUpperCase()}</span>`;
+            tbodyAdol.innerHTML += `<tr><td><b style="color:${item.lvl==='c1'?'#d45c8c':'#2c9c6e'}">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+        });
+    }
+
+    // Tooltip & pronunciation (identical to index)
+    let activeTip = null, hideTimer = null;
+    function getTooltipHTML(word) {
+        let entry = vocab.find(v => v.w === word);
+        if (!entry) return `<b>${word}</b><br>Definition not available.`;
+        return `<b>📘 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 <strong>${entry.en ? entry.en : ''}</strong><br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 ${entry.syn}</div><div class="context">📖 ${entry.context}</div>`;
+    }
+    function showTip(e) {
+        let word = e.currentTarget.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimer) clearTimeout(hideTimer);
+        if (activeTip) activeTip.remove();
+        let rect = e.currentTarget.getBoundingClientRect();
+        let div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = getTooltipHTML(word);
+        document.body.appendChild(div);
+        let tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 8, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 8;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        activeTip = div;
+    }
+    function hideTip() { hideTimer = setTimeout(() => { if (activeTip) { activeTip.remove(); activeTip = null; } }, 150); }
+    function speakWord(word) { let utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-US'; utterance.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(utterance); }
+    function attachEvents(container = document) {
+        container.querySelectorAll('.v').forEach(el => {
+            el.removeEventListener('mouseenter', showTip);
+            el.removeEventListener('mouseleave', hideTip);
+            el.removeEventListener('click', (e) => { e.stopPropagation(); let w = el.getAttribute('data-word'); if(w) speakWord(w); });
+            el.addEventListener('mouseenter', showTip);
+            el.addEventListener('mouseleave', hideTip);
+            el.addEventListener('click', (e) => { e.stopPropagation(); let w = el.getAttribute('data-word'); if(w) speakWord(w); });
+        });
+    }
+    attachEvents();
+
+    // ======================== QUIZ LOGIC (same as original) ========================
+    const correctAnswers = { q1:"B", q2:"B", q3:"A", q4:"A", q5:"C", q6:"B", q7:"A", q8:"C", q9:"E", q10:"D", q11:"FALSE", q12:"TRUE", q13:"TRUE" };
+    function getExplanation(qId, userVal, correctVal) {
+        const ex = {
+            q1:"mid‑adolescents are body‑conscious → B", q2:"mid‑adolescents identify vocational goals → B",
+            q3:"early adolescence intense conformity → A", q4:"early adolescence separate self-image → A",
+            q5:"late adolescence peer approval diminished → C", q6:"risk‑taking middle adolescence → B",
+            q7:"tasks reflect self-perception → A", q8:"curricula dominated by abstract material → C",
+            q9:"not all make transition at same rate → E", q10:"personal ideology → D",
+            q11:"pre‑adolescent cannot think abstractly → FALSE", q12:"verbal limits may mask ability → TRUE",
+            q13:"peer acceptance indicates adjustment → TRUE"
+        };
+        let status = (userVal === correctVal) ? "✅ Đúng" : "❌ Sai";
+        return `<strong>${status}</strong><br>Your: ${userVal || '(none)'} | Correct: ${correctVal}<br>📖 ${ex[qId]}`;
+    }
+    let user = { q1:"",q2:"",q3:"",q4:"",q5:"",q6:"", q7:"",q8:"",q9:"",q10:"", q11:"",q12:"",q13:"" };
+    let submitted = false;
+    function renderQuiz() {
+        let container = document.getElementById('quiz-container');
+        if (!container) return;
+        let html = `<div class="quiz-card"><div class="section-title">📌 Questions 1–6 (Classification)</div><div class="instruction">A early adolescence &nbsp; B middle adolescence &nbsp; C late adolescence</div><table class="classify-table">`;
+        let qTexts = ["becoming interested in opposite gender","beginning to choose future career","needing to feel same as friends","forming self-image separate from family","having less need for friends' good opinion","exposing oneself to dangers"];
+        for (let i=1;i<=6;i++) html += `<tr><td>${i}. ${qTexts[i-1]}</td><td><select id="q${i}" ${submitted?'disabled':''}><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select><div id="exp-q${i}" class="explanation-box"></div></td></tr>`;
+        html += `</table></div><div class="quiz-card"><div class="section-title">✍️ Questions 7–10 (Sentence completion)</div><div class="instruction">Complete each sentence with A‑E:<br>A. reflects emerging self-perception<br>B. cannot solve without example<br>C. designed to be more challenging<br>D. formulates personal morals<br>E. varies individually</div><table class="sentence-table">`;
+        let sent = ["Havighurst proposed a set of tasks which _____","A course of study at high school _____","Speed of thinking ability development _____","Adolescence is when young person _____"];
+        for (let i=7;i<=10;i++) html += `<tr><td>${i}. ${sent[i-7]}</td><td><select id="q${i}" ${submitted?'disabled':''}><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select><div id="exp-q${i}" class="explanation-box"></div></td></tr>`;
+        html += `</table></div><div class="quiz-card"><div class="section-title">🔍 Questions 11–13 (True/False/Not Given)</div><div class="instruction">TRUE / FALSE / NOT GIVEN</div>`;
+        let tfStatements = ["Most pre-adolescent children are capable of abstract thought.","Adolescents' limited word skills may give false impression of ability.","Whether accepted by age-group is important clue to social adjustment."];
+        for (let i=11;i<=13;i++) html += `<div class="truefalse-group"><div class="tf-question"><strong>${i}.</strong> ${tfStatements[i-11]}</div><div class="tf-options"><label><input type="radio" name="tf${i}" value="TRUE" ${submitted?'disabled':''}> TRUE</label><label><input type="radio" name="tf${i}" value="FALSE" ${submitted?'disabled':''}> FALSE</label><label><input type="radio" name="tf${i}" value="NOT GIVEN" ${submitted?'disabled':''}> NOT GIVEN</label></div><div id="exp-q${i}" class="explanation-box"></div></div>`;
+        html += `</div><button id="submitBtn" class="btn-submit" ${submitted?'disabled':''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = html;
+        for (let i=1;i<=10;i++) { let sel = document.getElementById(`q${i}`); if(sel && user[`q${i}`]) sel.value = user[`q${i}`]; }
+        for (let i=11;i<=13;i++) { let radios = document.querySelectorAll(`input[name="tf${i}"]`); radios.forEach(r => { if(r.value === user[`q${i}`]) r.checked = true; }); }
+        if (!submitted) {
+            for (let i=1;i<=10;i++) document.getElementById(`q${i}`)?.addEventListener('change', (e) => user[`q${i}`] = e.target.value);
+            for (let i=11;i<=13;i++) document.querySelectorAll(`input[name="tf${i}"]`).forEach(r => r.addEventListener('change', (e) => { if(e.target.checked) user[`q${i}`] = e.target.value; }));
+            document.getElementById('submitBtn')?.addEventListener('click', evaluate);
+        } else evaluate();
+    }
+    function evaluate() {
+        submitted = true; let score = 0;
+        for (let i=1;i<=13;i++) if (user[`q${i}`] === correctAnswers[`q${i}`]) score++;
+        for (let i=1;i<=13;i++) { let exp = document.getElementById(`exp-q${i}`); if(exp) { exp.innerHTML = getExplanation(`q${i}`, user[`q${i}`], correctAnswers[`q${i}`]); exp.classList.add('show'); } }
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        document.querySelectorAll('select, input, button').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        let sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+    function resetAll() { submitted = false; for(let i=1;i<=13;i++) user[`q${i}`] = ""; renderQuiz(); document.getElementById('scoreDisplay').innerText = "0 / 13"; attachEvents(); }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+    attachEvents(document.getElementById('quiz-container'));
+</script>
+</body>
+</html>
